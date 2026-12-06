@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cataclysm — MShockXotto+ Monster Sprite Overhaul</title>
-  <meta name="description" content="Custom monster sprite improvements for Cataclysm based on the MShockXotto+ tileset (CC-BY-SA 3.0). Compare old vs. new monster sprites and download individual PNGs or the full modified tileset." />
+  <meta name="description" content="Custom monster sprite improvements for Cataclysm based on the MShockXotto+ tileset (CC-BY-SA 3.0). Compare old vs. new monster sprites and download individual PNGs." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KICA8cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiMxMDE1MWIiLz4KICA8cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIGZpbGw9IiMxODIxMmIiLz4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIGZpbGw9IiMwZDExMTciLz4KICA8cmVjdCB4PSIzIiB5PSI0IiB3aWR0aD0iNCIgaGVpZ2h0PSI4IiBmaWxsPSIjNTI2MDZkIi8+CiAgPHJlY3QgeD0iNCIgeT0iNSIgd2lkdGg9IjIiIGhlaWdodD0iNiIgZmlsbD0iIzdiODc5NCIvPgogIDxyZWN0IHg9IjciIHk9IjIiIHdpZHRoPSIyIiBoZWlnaHQ9IjEyIiBmaWxsPSIjZjU5ZTBiIi8+CiAgPHJlY3QgeD0iOSIgeT0iNCIgd2lkdGg9IjQiIGhlaWdodD0iOCIgZmlsbD0iIzEwYjk4MSIvPgogIDxyZWN0IHg9IjEwIiB5PSI1IiB3aWR0aD0iMiIgaGVpZ2h0PSI0IiBmaWxsPSIjNmVlN2I3Ii8+CiAgPHJlY3QgeD0iMTAiIHk9IjkiIHdpZHRoPSIyIiBoZWlnaHQ9IjIiIGZpbGw9IiMwNDc4NTciLz4KPC9zdmc+" />
   <style>
     :root {
@@ -229,7 +229,6 @@
     .btn-primary:hover { background: var(--accent-hover); color: #111418; }
     .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
     .btn-secondary:hover { background: var(--surface-hover); border-color: var(--text-dim); color: var(--text); }
-    .btn-lg { padding: 14px 22px; font-size: 0.98rem; }
     .btn-sm { padding: 9px 14px; font-size: 0.85rem; }
 
     /* Hero Stats Card */
@@ -543,46 +542,6 @@
 
     .card-actions .btn { width: 100%; }
 
-    /* Full Pack Card */
-    .pack-card {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(52, 211, 153, 0.05) 55%, var(--surface));
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 32px;
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .pack-main h2 { margin: 0 0 10px; font-size: 1.75rem; }
-    .pack-main p { margin: 0 0 22px; color: var(--text-muted); }
-
-    .pack-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin: 0;
-    }
-
-    .pack-meta-grid div {
-      background: rgba(11, 14, 18, 0.65);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-    }
-
-    .pack-meta-grid dt {
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 3px;
-    }
-
-    .pack-meta-grid dd { margin: 0; font-size: 0.88rem; }
-    .pack-actions { display: flex; flex-direction: column; gap: 10px; }
-    .pack-footnote { margin: 4px 0 0; font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
 
     /* Changelog */
     .changelog-list { display: flex; flex-direction: column; gap: 14px; }
@@ -660,57 +619,6 @@
     .license-box p { margin: 0 0 6px; }
     .license-box p:last-child { margin-bottom: 0; }
 
-    /* Pending Pack Info Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(5, 7, 10, 0.82);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-
-    .modal-dialog {
-      width: 100%;
-      max-width: 480px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .modal-header h2 { margin: 0; font-size: 1.25rem; }
-
-    .icon-close {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      width: 34px;
-      height: 34px;
-      border-radius: 6px;
-      font-size: 1.4rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .icon-close:hover { color: var(--text); border-color: var(--border-strong); }
-
-    .modal-body-pad { padding: 18px 22px 22px; color: var(--text-muted); }
-    .modal-body-pad p { margin: 0 0 12px; }
-    .modal-footer-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
 
     .toast {
       position: fixed;
@@ -727,14 +635,12 @@
     }
 
     @media (max-width: 900px) {
-      .hero-grid, .pack-card { grid-template-columns: 1fr; }
-      .pack-meta-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
       .nav-links { display: none; }
       .sprite-grid { grid-template-columns: 1fr; }
-      .pack-card { padding: 22px; }
     }
   </style>
 </head>
@@ -750,7 +656,6 @@
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#sprites">Monsters</a>
-        <a href="#full-pack">Full Tileset</a>
         <a href="#changelog">Changelog</a>
       </nav>
     </div>
@@ -767,15 +672,11 @@
           <h1>Custom Monster Sprite Upgrades for <span class="accent">Cataclysm</span></h1>
           <p class="hero-lead">
             Hand-crafted monster sprite improvements refining silhouettes, shading, and readability across the
-            <strong>MShockXotto+</strong> tileset. Compare each original monster sprite against the new image,
-            download individual PNGs, or grab the complete patched tileset archive.
+            <strong>MShockXotto+</strong> tileset. Compare each original monster sprite against the new image
+            and download individual PNGs directly.
           </p>
           <div class="hero-actions">
-            <a href="#full-pack" class="btn btn-primary">
-              <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M10 2a1 1 0 011 1v8.586l2.293-2.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 11.586V3a1 1 0 011-1z"/><path d="M3 15a1 1 0 011 1v1h12v-1a1 1 0 112 0v2a1 1 0 01-1 1H3a1 1 0 01-1-1v-2a1 1 0 011-1z"/></svg>
-              Download Full MShockXotto+ Pack
-            </a>
-            <a href="#sprites" class="btn btn-secondary">Browse Monsters</a>
+            <a href="#sprites" class="btn btn-primary">Browse Monsters</a>
           </div>
         </div>
 
@@ -851,54 +752,8 @@
       </div>
     </section>
 
-    <section id="full-pack" class="section section-alt">
-      <div class="container">
-        <div class="pack-card">
-          <div class="pack-main">
-            <div class="badge-row">
-              <span class="badge badge-ready">FULL PACK ARCHIVE</span>
-              <span class="badge badge-meta" id="pack-compat-badge">Cataclysm</span>
-            </div>
-            <h2 id="pack-title">MShockXotto+ Improved Monsters Edition</h2>
-            <p id="pack-description">
-              The complete MShockXotto+ tileset pre-patched with every custom monster sprite from this project.
-            </p>
 
-            <dl class="pack-meta-grid">
-              <div>
-                <dt>Monsters Added</dt>
-                <dd class="mono-val" id="pack-count">14 monsters</dd>
-              </div>
-              <div>
-                <dt>Last Updated</dt>
-                <dd class="mono-val" id="pack-updated">2026-12-06</dd>
-              </div>
-              <div>
-                <dt>Archive Size</dt>
-                <dd class="mono-val" id="pack-size">Pending upload</dd>
-              </div>
-              <div>
-                <dt>License</dt>
-                <dd class="mono-val"><a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC-BY-SA 3.0</a></dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="pack-actions">
-            <button type="button" class="btn btn-primary btn-lg" id="download-full-pack-btn">
-              <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M10 2a1 1 0 011 1v8.586l2.293-2.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 11.586V3a1 1 0 011-1z"/><path d="M3 15a1 1 0 011 1v1h12v-1a1 1 0 112 0v2a1 1 0 01-1 1H3a1 1 0 01-1-1v-2a1 1 0 011-1z"/></svg>
-              <span id="download-pack-label">Download Full Tileset (.zip)</span>
-            </button>
-            <p class="pack-footnote">
-              Modified derivative of the community <strong>MShockXotto+</strong> tileset by MShock, Xotto, and contributors, shared under
-              <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC-BY-SA 3.0</a>.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="changelog" class="section">
+    <section id="changelog" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <div>
@@ -920,73 +775,43 @@
           <p class="footer-sub">Independent community monster sprite project for Cataclysm.</p>
         </div>
         <div class="footer-meta">
-          <span>Individual PNG &amp; Full Pack Downloads</span>
+          <span>Individual PNG Downloads</span>
         </div>
       </div>
 
       <div class="license-box" aria-label="Licensing and Attribution">
         <p>
-          <strong>Attribution &amp; License:</strong> This pack and the original ("OLD") comparison sprites shown on this page are based on the
+          <strong>Attribution &amp; License:</strong> The original ("OLD") comparison sprites and derivative monster sprites shown on this page are based on the
           <strong>MShockXotto+</strong> tileset, originally created by <strong>MShock</strong>, <strong>Xotto</strong>, and the volunteer contributors of
           <a href="https://github.com/I-am-Erk/CDDA-Tilesets" target="_blank" rel="noopener noreferrer">CDDA-Tilesets</a> and
           <a href="https://github.com/Cataclysm-TLG/CTLG-Tilesets" target="_blank" rel="noopener noreferrer">CTLG-Tilesets</a>.
         </p>
         <p>
-          Custom monster sprites have been modified and added to the base tileset. The modified tileset archive and derivative sprites are redistributed under the
+          Custom derivative monster sprites are shared under the
           <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-ShareAlike 3.0 (CC-BY-SA 3.0)</a> license.
         </p>
       </div>
     </div>
   </footer>
 
-  <!-- Pending Pack Info Modal -->
-  <div class="modal-backdrop hidden" id="pack-info-modal" role="dialog" aria-modal="true" aria-labelledby="pack-modal-title">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h2 id="pack-modal-title">Full Tileset Archive Not Linked Yet</h2>
-        <button type="button" class="icon-close" id="pack-modal-close" aria-label="Close">&times;</button>
-      </div>
-      <div class="modal-body-pad">
-        <p>
-          The full <strong>MShockXotto+ Improved (.zip)</strong> download button is ready for your archive link.
-        </p>
-        <p>
-          Open this HTML file in any text editor and set <code>TILESET_PACK.downloadUrl</code> to your hosted <code>.zip</code> link (for example, <code>downloads/MShockXottoPlus_Improved.zip</code> or a GitHub Releases URL). Make sure your archive keeps the original <code>LICENSE.txt</code> for CC-BY-SA 3.0 compliance.
-        </p>
-        <div class="modal-footer-actions">
-          <button type="button" class="btn btn-primary" id="pack-modal-ok">Got It</button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     /* =========================================================================
-       1. EDIT YOUR TILESET PACK & MONSTER SPRITES HERE
+       1. EDIT SITE CONFIG & MONSTER SPRITES HERE
        =========================================================================
        How to update:
-         - Put your PNG files in folders beside this HTML file (e.g.
-           sprites/old/mon_zombie_juggernaut.png and sprites/new/mon_zombie_juggernaut.png)
-           OR paste direct image URLs.
-         - Add each new monster to SPRITES with its addedDate ("YYYY-MM-DD").
-           The gallery, total monster counter, and changelog update automatically!
-         - Set TILESET_PACK.downloadUrl to your .zip file path or URL
-           (keep the original MShockXotto+ LICENSE.txt inside your .zip).
+         - Add each new monster to SPRITES with its addedDate ("YYYY-MM-DD"),
+           oldSprite, newSprite, and downloadFileName.
+         - The gallery, total monster counter, and changelog update automatically!
        ========================================================================= */
 
-    const TILESET_PACK = {
-      title: "MShockXotto+ Improved Monsters Edition",
+    const SITE_CONFIG = {
       baseTileset: "MShockXotto+",
-      gameTarget: "Cataclysm",
       lastUpdated: "2026-12-06",
-      targetMilestone: 50,
-      archiveSize: "Pending upload",
-      // Example: "downloads/MShockXottoPlus_Improved.zip" or a GitHub Release URL
-      downloadUrl: "",
-      description:
-        "The complete MShockXotto+ tileset pre-patched with every custom monster sprite from this project."
+      targetMilestone: 50
     };
 
     const SPRITES = [
@@ -1204,7 +1029,7 @@
        2. APPLICATION LOGIC (No editing needed below this line)
        ========================================================================= */
     (function () {
-      const pack = TILESET_PACK || {};
+      const config = SITE_CONFIG || {};
       const sprites = Array.isArray(SPRITES) ? SPRITES : [];
 
       const state = {
@@ -1221,12 +1046,7 @@
         sortSelect: document.getElementById("sort-select"),
         resetBtn: document.getElementById("reset-filters-btn"),
         changelogList: document.getElementById("changelog-list"),
-        toast: document.getElementById("toast"),
-        packDownloadBtn: document.getElementById("download-full-pack-btn"),
-        packDownloadLabel: document.getElementById("download-pack-label"),
-        packInfoModal: document.getElementById("pack-info-modal"),
-        packModalClose: document.getElementById("pack-modal-close"),
-        packModalOk: document.getElementById("pack-modal-ok")
+        toast: document.getElementById("toast")
       };
 
       function showToast(msg) {
@@ -1303,41 +1123,27 @@
         img.src = src;
       }
 
-      function initStatsAndPack() {
+      function initStats() {
         const total = sprites.length;
         const monsterWord = total === 1 ? "Monster" : "Monsters";
-        const target = pack.targetMilestone || 50;
+        const target = config.targetMilestone || 50;
         const pct = Math.min(100, Math.round((total / target) * 100));
 
-        // Derive latest date automatically if sprites have addedDate
         const latestSpriteDate = sprites
           .map((s) => String(s.addedDate || ""))
           .filter(Boolean)
           .sort()
           .pop();
-        const updatedDate = pack.lastUpdated || latestSpriteDate || "TBD";
+        const updatedDate = config.lastUpdated || latestSpriteDate || "TBD";
 
-        document.getElementById("hero-base-tileset").textContent = `Base: ${pack.baseTileset || "MShockXotto+"}`;
+        document.getElementById("hero-base-tileset").textContent = `Base: ${config.baseTileset || "MShockXotto+"}`;
         document.getElementById("hero-count-pill").textContent = `${total} ${monsterWord} Added`;
         document.getElementById("stat-total").textContent = total;
         document.getElementById("stat-updated").textContent = updatedDate;
         document.getElementById("milestone-text").textContent = `${total} / ${target} monsters (${pct}%)`;
         document.getElementById("milestone-fill").style.width = `${pct}%`;
         document.getElementById("milestone-bar").setAttribute("aria-valuenow", String(pct));
-
-        document.getElementById("pack-title").textContent = pack.title || "MShockXotto+ Improved Monsters Edition";
-        document.getElementById("pack-description").textContent = pack.description || "";
-        document.getElementById("pack-compat-badge").textContent = pack.gameTarget || "Cataclysm";
-        document.getElementById("pack-count").textContent = `${total} ${monsterWord.toLowerCase()}`;
-        document.getElementById("pack-updated").textContent = updatedDate;
-        document.getElementById("pack-size").textContent = pack.archiveSize || "Pending upload";
         document.getElementById("changelog-total-pill").textContent = `${total} ${monsterWord} Added Total`;
-
-        if (pack.downloadUrl) {
-          els.packDownloadLabel.textContent = "Download Full Tileset (.zip)";
-        } else {
-          els.packDownloadLabel.textContent = "Full Tileset Archive (Set URL in HTML)";
-        }
       }
 
       function getFilteredSprites() {
@@ -1484,32 +1290,7 @@
         sw.addEventListener("click", () => setBackdrop(sw.dataset.bg));
       });
 
-      els.packDownloadBtn.addEventListener("click", () => {
-        if (pack.downloadUrl) {
-          const a = document.createElement("a");
-          a.href = pack.downloadUrl;
-          a.download = "";
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          showToast("Starting full MShockXotto+ tileset download...");
-        } else {
-          els.packInfoModal.classList.remove("hidden");
-        }
-      });
-
-      const closePackModal = () => els.packInfoModal.classList.add("hidden");
-      els.packModalClose.addEventListener("click", closePackModal);
-      els.packModalOk.addEventListener("click", closePackModal);
-      els.packInfoModal.addEventListener("click", (e) => { if (e.target === els.packInfoModal) closePackModal(); });
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !els.packInfoModal.classList.contains("hidden")) {
-          closePackModal();
-        }
-      });
-
-      initStatsAndPack();
+      initStats();
       renderGrid();
       renderChangelog();
     })();
